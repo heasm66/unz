@@ -2,16 +2,17 @@
 
 ### Build native binaries
 
-- **MacOS arm64**: `dotnet publish -c Release -r osx-arm64 --self-contained true -p:PublishAot=true`
-- **MacOS intel**: `dotnet publish -c Release -r osx-x64 --self-contained true -p:PublishAot=true`
-- **Windows x64**: `dotnet publish -c Release -r win-x64 --self-contained true -p:PublishAot=true`
-- **Windows x86**: `dotnet publish -c Release -r win-x86 --self-contained true -p:PublishAot=true`
-- **Linux x64**: `dotnet publish -c Release -r linux-x64 --self-contained true -p:PublishAot=true`
-- **Linux arm64**: `dotnet publish -c Release -r linux-arm64 --self-contained true -p:PublishAot=true`
+- **MacOS arm64**: `dotnet publish -c Release -r osx-arm64 --self-contained true -p:PublishSingleFile=true -p:PublishTrimmed=true`
+- **MacOS intel**: `dotnet publish -c Release -r osx-x64 --self-contained true -p:PublishSingleFile=true -p:PublishTrimmed=true`
+- **Windows x64**: `dotnet publish -c Release -r win-x64 -p:PublishAot=true -p:OptimizationPreference=Speed -p:StripSymbols=true 
+- **Windows x86**: `dotnet publish -c Release -r win-x86 -p:PublishAot=true -p:OptimizationPreference=Speed -p:StripSymbols=true`
+- **Windows arm64**: `dotnet publish -c Release -r win-arm64 --self-contained true -p:PublishSingleFile=true -p:PublishTrimmed=true`
+- **Linux x64**: `dotnet publish -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -p:PublishTrimmed=true`
+- **Linux arm64**: `dotnet publish -c Release -r linux-arm64 --self-contained true -p:PublishSingleFile=true -p:PublishTrimmed=true`
 
 Precompiled binariers at: https://drive.google.com/drive/folders/1jl8Ym-6GzLiJgfdY8QORERw9Krvdk_-k
 ```
-UnZ 0.17 (23rd August 2026, in development) by Henrik Åsman, (c) 2021-2026, made the hard way
+UnZ 0.17 (29th December 2026, in development) by Henrik Åsman, (c) 2021-2026
 Usage: unz [option]... [file]
 Unpack Z-machine file format information.
 
@@ -47,9 +48,15 @@ UnZ homepage: https://github.com/heasm66/unz
 Changelog:
     0.17 2026-xx-xx
     ---------------
+      * NET 11
+      * Improved identification of END_OF_ROUTINE and END_OF_CODE
+      * Guards for minimal file with no objects and no strings
+      * Accept blorb-file (zblorb) as input
+      * Abbreviation insert points don't show on default.
+          --hide decrepated, replaced by --abbrevs
+      * Improved support for utf8
       * Bug: Adjust for that Zilf 0.9 can under some circumstances 
              produce less than 96 abbreviations (FSTR?DUMMY)
-      * Guards for minimal file with no objects and no strings
       * Bug: Identify end of routines correctly, when QUIT
              is last before start of high strings
       * Bug: highest global and used globals computed wrong
@@ -57,11 +64,7 @@ Changelog:
              in decoding properties on objects
       * Bug: Prevent crash when scanning for potential
              Inform6 grammar table v1
-      * Accept blorb-file (zblorb) as input
-      * Abbreviation insert points don't show on default.
-          --hide decrepated, replaced by --abbrevs
       * Bug: Fixed error when Zscii chars 155+ are in alphabet
-      * Improved support for utf8
       * Bug: Fixed error when calculating routine and strings
              addresses when FOFF <> SOFF for version 6 and 7
       * Bug: Empty strings printed without enclosing ".

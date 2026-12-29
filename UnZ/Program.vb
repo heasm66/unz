@@ -199,7 +199,7 @@ Module Program
                         showGrammar = True
                         allSections = False
                     Case "-h", "--help", "\?"
-                        Console.Error.WriteLine("UnZ 0.17 ({0}) by Henrik Åsman, (c) 2021-2026, made the hard way", buildTimestamp)
+                        Console.Error.WriteLine("UnZ 0.17 ({0}) by Henrik Åsman, (c) 2021-2026", buildTimestamp)
                         Console.Error.WriteLine("Usage: unz [option]... [file]")
                         Console.Error.WriteLine("Unpack Z-machine file format information.")
                         Console.Error.WriteLine()
@@ -782,9 +782,9 @@ Module Program
                 ' This is how Inform6 compiles it, but this usually waste 8 bytes because often next valid string
                 ' address could be next valid routine address - 4. This is a rarely used feature
                 odd_even_packing = True
-                Console.WriteLine("Mode for packed addresses:                 Odd/Even (even = routine, odd = string)")
+                If Not createGametext Then Console.WriteLine("Mode for packed addresses:                 Odd/Even (even = routine, odd = string)")
             Else
-                Console.WriteLine("Mode for packed addresses:                 Normal")
+                If Not createGametext Then Console.WriteLine("Mode for packed addresses:                 Normal")
             End If
             Dim iCodeBase As Integer = Helper.GetNextValidPackedAddress(_memory, iAddrDictionaryEnd + 1, True, odd_even_packing)
             If iFOFF > 0 Then iCodeBase = iFOFF

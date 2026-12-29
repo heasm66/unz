@@ -1331,12 +1331,12 @@ Public Class Decode
             Return oReturn
         End If
 
-        Dim typeQuitRestart As Boolean = False
+        Dim typeQuitRestartReturn As Boolean = False
         If pOpcode.Code = &HBA Or pOpcode.Code = &HB7 Then
             ' QUIT or RESTART (should this be expanded to other RETURN_types?)
             ' These are considered as RETURN-type if the next opcode is illegal, otherwise they are PLAIN.
             ' If the next address is a valid routine startIndex, it is also considered as RETURN.
-            typeQuitRestart = True
+            typeQuitRestartReturn = True
             If Not (byteGame(pOpcode.Address + 1) < 16 And Helper.GetNextValidPackedAddress(byteGame, pOpcode.Address + 1, True, odd_even_packing) = pOpcode.Address + 1) Then
                 Dim bOldSilent As Boolean = bSilent
                 bSilent = True
@@ -1344,6 +1344,7 @@ Public Class Decode
                     pOpcode.Type = EnumType.T_RETURN
                 Else
                     pOpcode.Type = EnumType.T_PLAIN
+                    typeQuitRestartReturn = False
                 End If
                 bSilent = bOldSilent
 
@@ -1365,7 +1366,8 @@ Public Class Decode
         Dim oRet As New DecodeResult With {.status = EnumStatus.END_OF_INSTRUCTION}
         If pOpcode.Type = EnumType.T_ILLEGAL Then oRet.status = EnumStatus.BAD_OPCODE
         oRet.nextPC = pOpcode.Address + iOffset
-        If (pOpcode.Type = EnumType.T_RETURN Or typeQuitRestart) And oRet.nextPC > high_pc Then oRet.status = EnumStatus.END_OF_ROUTINE
+
+        If (pOpcode.Type = EnumType.T_RETURN Or typeQuitRestartReturn) And oRet.nextPC > high_pc And (byteGame(oRet.nextPC) = 0 Or IsValidRoutine(oRet.nextPC)) Then oRet.status = EnumStatus.END_OF_ROUTINE
 
         Return oRet
     End Function
@@ -1602,8 +1604,8 @@ Public Class Decode
                     End If
                 End If
             End If
-            If routine_address > highest_routine Then highest_routine = routine_address
-            If routine_address > 0 And routine_address < lowest_routine Then lowest_routine = routine_address
+            If routine_address > highest_routine AndAlso IsValidRoutine(routine_address) Then highest_routine = routine_address
+            If routine_address > 0 And routine_address < lowest_routine AndAlso IsValidRoutine(routine_address) Then lowest_routine = routine_address
             callsTo.Add(New CallsFromTo With {.fromAddress = startAddress, .toAddress = routine_address})
         End If
 
@@ -1913,4 +1915,20 @@ Public Class Decode
             If Not bSilent Then Console.Write("      ")
         End If
     End Sub
+
+    Private Function IsValidRoutine(pAtAddress As Integer) As Boolean
+        If pAtAddress > byteGame.Length Then Return False
+        If byteGame(pAtAddress) > 15 Then Return False          ' Local variables in routine, can max be 15
+
+        ' Routine should begin with valid opcode
+        Dim firstOpcodeAt As Integer = pAtAddress + 1
+        If ZVersion < 5 Then firstOpcodeAt = pAtAddress + byteGame(pAtAddress) * 2
+        Dim old_high_pc As Integer = high_pc
+        Dim decodedOpcode As DecodeResult = DecodeCode(firstOpcodeAt)
+        high_pc = old_high_pc         ' Restore high_pc
+        If decodedOpcode.status = EnumStatus.BAD_ENTRY Then Return False
+        If decodedOpcode.status = EnumStatus.BAD_OPCODE Then Return False
+
+        Return True
+    End Function
 End Class
