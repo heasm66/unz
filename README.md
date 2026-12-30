@@ -46,7 +46,7 @@ UnZ homepage: https://github.com/heasm66/unz
 
 
 Changelog:
-    0.17 2026-xx-xx
+    0.17 2026-12-30
     ---------------
       * NET 11
       * Improved identification of END_OF_ROUTINE and END_OF_CODE
