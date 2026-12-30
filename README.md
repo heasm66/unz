@@ -12,7 +12,7 @@
 
 Precompiled binariers at: https://drive.google.com/drive/folders/1jl8Ym-6GzLiJgfdY8QORERw9Krvdk_-k
 ```
-UnZ 0.17 (29th December 2026, in development) by Henrik Åsman, (c) 2021-2026
+UnZ 0.17 (30th December 2026) by Henrik Åsman, (c) 2021-2026
 Usage: unz [option]... [file]
 Unpack Z-machine file format information.
 

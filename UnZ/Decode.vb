@@ -1339,6 +1339,7 @@ Public Class Decode
             typeQuitRestartReturn = True
             If Not (byteGame(pOpcode.Address + 1) < 16 And Helper.GetNextValidPackedAddress(byteGame, pOpcode.Address + 1, True, odd_even_packing) = pOpcode.Address + 1) Then
                 Dim bOldSilent As Boolean = bSilent
+                Dim bOldHighPC As Integer = high_pc
                 bSilent = True
                 If DecodeCode(pOpcode.Address + 1).status = EnumStatus.BAD_OPCODE Then
                     pOpcode.Type = EnumType.T_RETURN
@@ -1347,7 +1348,7 @@ Public Class Decode
                     typeQuitRestartReturn = False
                 End If
                 bSilent = bOldSilent
-
+                high_pc = bOldHighPC
             End If
         End If
         Dim iOffset As Integer = DumpOpcode(pOpcode)
@@ -1924,8 +1925,11 @@ Public Class Decode
         Dim firstOpcodeAt As Integer = pAtAddress + 1
         If ZVersion < 5 Then firstOpcodeAt = pAtAddress + byteGame(pAtAddress) * 2
         Dim old_high_pc As Integer = high_pc
+        Dim old_silent As Boolean = bSilent
+        bSilent = True
         Dim decodedOpcode As DecodeResult = DecodeCode(firstOpcodeAt)
         high_pc = old_high_pc         ' Restore high_pc
+        bSilent = old_silent           ' Restore silent mode
         If decodedOpcode.status = EnumStatus.BAD_ENTRY Then Return False
         If decodedOpcode.status = EnumStatus.BAD_OPCODE Then Return False
 
