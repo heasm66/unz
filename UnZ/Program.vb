@@ -1,6 +1,6 @@
 'MIT License
 
-'Copyright(c) 2021-2026 Henrik 흒man
+'Copyright(c) 2021-2027 Henrik 흒man
 
 'Permission Is hereby granted, free Of charge, to any person obtaining a copy
 'of this software And associated documentation files (the "Software"), to deal
@@ -24,7 +24,7 @@ Imports System.Reflection
 Imports System.Text
 
 ' Set this to false before release
-#Const _IN_DEVELOPMENT = False
+#Const _IN_DEVELOPMENT = True
 
 ' ZILCH, grammar version 1
 '   All Infocom except Mini-Zork 1, Sherlock, Abyss, Zork Zero, Shogun & Arthur
@@ -199,7 +199,7 @@ Module Program
                         showGrammar = True
                         allSections = False
                     Case "-h", "--help", "\?"
-                        Console.Error.WriteLine("UnZ 0.17 ({0}) by Henrik 흒man, (c) 2021-2026", buildTimestamp)
+                        Console.Error.WriteLine("UnZ 0.18 ({0}) by Henrik 흒man, (c) 2021-2027", buildTimestamp)
                         Console.Error.WriteLine("Usage: unz [option]... [file]")
                         Console.Error.WriteLine("Unpack Z-machine file format information.")
                         Console.Error.WriteLine()

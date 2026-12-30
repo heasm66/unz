@@ -4,7 +4,7 @@
 
 - **MacOS arm64**: `dotnet publish -c Release -r osx-arm64 --self-contained true -p:PublishSingleFile=true -p:PublishTrimmed=true`
 - **MacOS intel**: `dotnet publish -c Release -r osx-x64 --self-contained true -p:PublishSingleFile=true -p:PublishTrimmed=true`
-- **Windows x64**: `dotnet publish -c Release -r win-x64 -p:PublishAot=true -p:OptimizationPreference=Speed -p:StripSymbols=true 
+- **Windows x64**: `dotnet publish -c Release -r win-x64 -p:PublishAot=true -p:OptimizationPreference=Speed -p:StripSymbols=true` 
 - **Windows x86**: `dotnet publish -c Release -r win-x86 -p:PublishAot=true -p:OptimizationPreference=Speed -p:StripSymbols=true`
 - **Windows arm64**: `dotnet publish -c Release -r win-arm64 --self-contained true -p:PublishSingleFile=true -p:PublishTrimmed=true`
 - **Linux x64**: `dotnet publish -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -p:PublishTrimmed=true`
@@ -12,7 +12,7 @@
 
 Precompiled binariers at: https://drive.google.com/drive/folders/1jl8Ym-6GzLiJgfdY8QORERw9Krvdk_-k
 ```
-UnZ 0.17 (30th December 2026) by Henrik Åsman, (c) 2021-2026
+UnZ 0.18 (30th December 2026, in development) by Henrik Åsman, (c) 2021-2027
 Usage: unz [option]... [file]
 Unpack Z-machine file format information.
 
@@ -46,6 +46,9 @@ UnZ homepage: https://github.com/heasm66/unz
 
 
 Changelog:
+    0.18 2027-xx-xx
+    ---------------
+      * 
     0.17 2026-12-30
     ---------------
       * NET 11
